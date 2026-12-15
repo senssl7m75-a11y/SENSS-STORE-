@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f7">
+  <title>VANXONE MD — Order Bot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eef0f4;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #f2673c;
+      --accent-ink: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.08);
+      --shadow-md: 0 4px 10px rgba(17, 24, 39, 0.08), 0 2px 4px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 12px 24px rgba(17, 24, 39, 0.10), 0 4px 8px rgba(17, 24, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(1080px, 92%);
+      margin: auto;
+      padding: 28px 0 44px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.2px;
+    }
+
+    .brand i { color: var(--accent); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      font-size: 0.68rem;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 38px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      letter-spacing: 2px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 10px 0 8px;
+      font-size: clamp(2.2rem, 8vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: -1.8px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 14px auto 0;
+      font-size: 0.94rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -0.2px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin: 0;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .plan {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .plan:hover {
+      border-color: var(--ink);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .duration i { color: var(--accent); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: var(--surface-2);
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .price small {
+      font-family: "Inter", sans-serif;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-left: 4px;
+    }
+
+    .order {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--accent-ink);
+      background: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .order:hover {
+      background: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .order:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .featured {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .featured .order {
+      background: var(--accent);
+    }
+
+    .featured .order:hover {
+      background: var(--ink);
+    }
+
+    .contact {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact h2 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -0.2px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 0 auto 18px;
+      font-size: 0.9rem;
+      max-width: 460px;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .social:hover {
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .social i { color: var(--accent); }
+
+    .note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.76rem;
+      margin: 18px 0 0;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 0 34px; }
+      .hero { padding: 28px 18px; }
+      .plans { grid-template-columns: 1fr; }
+      .plan { padding: 18px; }
+      .price { font-size: 1.7rem; }
+      .contact { padding: 22px 16px; }
+      .socials { flex-direction: column; }
+      .social { width: 100%; justify-content: center; }
+      .section-title { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><i class="fa-solid fa-bolt"></i> SENSS STORE</div>
+      <div class="badge">
+        <i class="fa-brands fa-whatsapp"></i>
+        BOT WHATSAPP MULTI DEVICE
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="eyebrow">THE STRONGEST BOT EXPERIENCE</div>
+        <h1>VANXONE MD</h1>
+        <p class="subtitle">Bot WhatsApp MD untuk menemani aktivitasmu. Pilih paket sesuai kebutuhan, lalu hubungi admin melalui WhatsApp, TikTok, atau Instagram untuk melakukan order.</p>
+      </section>
+
+      <section aria-labelledby="plans-title">
+        <div class="section-title">
+          <h2 id="plans-title">PILIH PAKET ORDER</h2>
+          <p>Harga simpel, proses order mudah.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="plan-head">
+              <div class="duration"><i class="fa-regular fa-clock"></i> PAKET HARIAN</div>
+            </div>
+            <div class="price">2K <small>/ 1 hari</small></div>
+            <a class="order" href="https://wa.me/6289517605272?text=Halo%20admin%2C%20saya%20mau%20order%20VANXONE%20MD%20paket%201%20hari%20(2K).">
+              <i class="fa-brands fa-whatsapp"></i> ORDER SEKARANG
+            </a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-head">
+              <div class="duration"><i class="fa-regular fa-clock"></i> PAKET 5 HARI</div>
+            </div>
+            <div class="price">7K <small>/ 5 hari</small></div>
+            <a class="order" href="https://wa.me/6289517605272?text=Halo%20admin%2C%20saya%20mau%20order%20VANXONE%20MD%20paket%205%20hari%20(7K).">
+              <i class="fa-brands fa-whatsapp"></i> ORDER SEKARANG
+            </a>
+          </article>
+
+          <article class="plan featured">
+            <div class="plan-head">
+              <div class="duration"><i class="fa-regular fa-clock"></i> PAKET BULANAN</div>
+              <div class="tag"><i class="fa-solid fa-star"></i> FAVORIT</div>
+            </div>
+            <div class="price">10K <small>/ 30 hari</small></div>
+            <a class="order" href="https://wa.me/6289517605272?text=Halo%20admin%2C%20saya%20mau%20order%20VANXONE%20MD%20paket%2030%20hari%20(10K).">
+              <i class="fa-brands fa-whatsapp"></i> ORDER SEKARANG
+            </a>
+          </article>
+
+          <article class="plan">
+            <div class="plan-head">
+              <div class="duration"><i class="fa-solid fa-infinity"></i> PAKET PERMANEN</div>
+            </div>
+            <div class="price">16K <small>/ selamanya</small></div>
+            <a class="order" href="https://wa.me/6289517605272?text=Halo%20admin%2C%20saya%20mau%20order%20VANXONE%20MD%20paket%20permanen%20(16K).">
+              <i class="fa-brands fa-whatsapp"></i> ORDER SEKARANG
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact">
+        <h2>MAU ORDER? HUBUNGI ADMIN</h2>
+        <p>Silakan order melalui salah satu sosial media di bawah ini. Terima kasih sudah tertarik dengan VANXONE MD!</p>
+        <div class="socials">
+          <a class="social" href="https://wa.me/6289517605272" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a class="social" href="https://www.tiktok.com/@senssnewera" target="_blank" rel="noopener">
+            <i class="fa-brands fa-tiktok"></i> TikTok @senssnewera
+          </a>
+          <a class="social" href="https://www.instagram.com/L.SENSS/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-instagram"></i> Instagram @L.SENSS
+          </a>
+        </div>
+      </section>
+
+      <p class="note"><i class="fa-solid fa-phone"></i> WhatsApp: 0895-1760-5272<br>Pastikan memilih paket yang benar sebelum mengirim pesan order.</p>
+    </main>
+
+    <footer>© 2026 VANXONE MD • DEVELOPER SENSS</footer>
+  </div>
+</body>
+</html>
